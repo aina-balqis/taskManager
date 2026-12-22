@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Edit Task | TaskFlow 💕</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <style>
+        /* Additional cute styles for edit page */
+        .header-icon i {
+            background: linear-gradient(135deg, #e8b4b8, #d9bfe8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp 4s ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .cute-decoration {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .cute-decoration i {
+            margin: 0 5px;
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<div class="container">
+    <!-- Header Section -->
+    <div class="header">
+        <div class="header-icon">
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-edit"></i>
+            <i class="fas fa-heart"></i>
+        </div>
+        <h1>Edit Your Task</h1>
+        <p>Make it pretty and organized ✨</p>
+    </div>
+
+    <!-- Edit Task Form -->
+    <div class="card edit-task-card">
+        <form action="/updateTask" method="post" class="edit-task-form">
+            <input type="hidden" name="id" th:value="${task.id}">
+
+            <!-- Task Name -->
+            <div class="form-group">
+                <label><i class="fas fa-pen"></i> Task Name</label>
+                <div class="input-group">
+                    <i class="fas fa-tag input-icon"></i>
+                    <input type="text"
+                           name="taskName"
+                           th:value="${task.taskName}"
+                           placeholder="What's on your mind? 💭"
+                           required
+                           autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Priority Selection -->
+            <div class="form-group">
+                <label><i class="fas fa-heart"></i> Priority Level</label>
+                <div class="priority-options">
+                    <label class="priority-option">
+                        <input type="radio" name="priority" value="HIGH"
+                               th:checked="${task.priority == 'HIGH'}">
+                        <div class="priority-label priority-high">
+                            <i class="fas fa-crown"></i>
+                            <span>High Priority</span>
+                            <small>⭐ Important!</small>
+                        </div>
+                    </label>
+                    <label class="priority-option">
+                        <input type="radio" name="priority" value="MEDIUM"
+                               th:checked="${task.priority == 'MEDIUM'}">
+                        <div class="priority-label priority-medium">
+                            <i class="fas fa-smile"></i>
+                            <span>Medium Priority</span>
+                            <small>📝 Do soon</small>
+                        </div>
+                    </label>
+                    <label class="priority-option">
+                        <input type="radio" name="priority" value="LOW"
+                               th:checked="${task.priority == 'LOW'}">
+                        <div class="priority-label priority-low">
+                            <i class="fas fa-coffee"></i>
+                            <span>Low Priority</span>
+                            <small>🌸 Whenever</small>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Category Selection -->
+            <div class="form-group">
+                <label><i class="fas fa-folder-open"></i> Category</label>
+                <div class="category-options">
+                    <label class="category-option">
+                        <input type="radio" name="category" value="WORK"
+                               th:checked="${task.category == 'WORK'}">
+                        <div class="category-label">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Work</span>
+                            <small>💼</small>
+                        </div>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="PERSONAL"
+                               th:checked="${task.category == 'PERSONAL'}">
+                        <div class="category-label">
+                            <i class="fas fa-heart"></i>
+                            <span>Personal</span>
+                            <small>💕</small>
+                        </div>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="SHOPPING"
+                               th:checked="${task.category == 'SHOPPING'}">
+                        <div class="category-label">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Shopping</span>
+                            <small>🛍️</small>
+                        </div>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="SELF-CARE"
+                               th:checked="${task.category == 'SELF-CARE'}">
+                        <div class="category-label">
+                            <i class="fas fa-spa"></i>
+                            <span>Self Care</span>
+                            <small>🌸</small>
+                        </div>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="FAMILY"
+                               th:checked="${task.category == 'FAMILY'}">
+                        <div class="category-label">
+                            <i class="fas fa-users"></i>
+                            <span>Family</span>
+                            <small>🏠</small>
+                        </div>
+                    </label>
+                    <label class="category-option">
+                        <input type="radio" name="category" value="OTHER"
+                               th:checked="${task.category == 'OTHER'}">
+                        <div class="category-label">
+                            <i class="fas fa-star"></i>
+                            <span>Other</span>
+                            <small>✨</small>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Due Date -->
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Due Date</label>
+                <div class="input-group">
+                    <i class="fas fa-calendar-day input-icon"></i>
+                    <input type="date"
+                           name="dueDate"
+                           th:value="${#temporals.format(task.dueDate, 'yyyy-MM-dd')}">
+                </div>
+            </div>
+
+            <!-- Completion Status Toggle -->
+            <div class="form-group">
+                <label><i class="fas fa-check-circle"></i> Task Status</label>
+                <div class="status-toggle" id="statusToggle"
+                     th:classappend="${task.completed} ? 'completed' : ''"
+                     onclick="toggleStatus()">
+                    <span>🌸 Mark as Complete</span>
+                    <div class="toggle-switch"></div>
+                </div>
+                <input type="hidden" name="completed" id="completedStatus"
+                       th:value="${task.completed}">
+            </div>
+
+            <!-- Notes -->
+            <!-- Notes field - make sure it saves -->
+            <div class="form-group">
+                <label><i class="fas fa-sticky-note"></i> Notes (Optional)</label>
+                <div class="input-group">
+                    <i class="fas fa-pen input-icon"></i>
+                    <textarea name="notes" placeholder="Add some notes... 💭" rows="3" th:text="${task.notes}"></textarea>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes ✨
+                </button>
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info Cards based on task status -->
+    <div th:if="${task.completed}" class="info-card success-card">
+        <i class="fas fa-check-circle" style="font-size: 1.5rem;"></i>
+        <div>
+            <strong>Yay! Task Completed! 🎉</strong>
+            <p style="margin-top: 5px; font-size: 0.85rem;">
+                Completed on <span th:text="${#temporals.format(task.completedAt, 'dd MMM yyyy, hh:mm a')}"></span>
+            </p>
+        </div>
+    </div>
+
+    <div th:if="${task.overdue}" class="info-card warning-card">
+        <i class="fas fa-hourglass-half" style="font-size: 1.5rem;"></i>
+        <div>
+            <strong>Oops! Task is Overdue 🌸</strong>
+            <p style="margin-top: 5px; font-size: 0.85rem;">
+                Due date was <span th:text="${#temporals.format(task.dueDate, 'dd MMM yyyy')}"></span>
+                <br>Don't worry, you can still complete it!
+            </p>
+        </div>
+    </div>
+
+    <div th:if="!task.completed and !task.overdue and task.dueDate" class="info-card">
+        <i class="fas fa-hourglass-start" style="font-size: 1.5rem;"></i>
+        <div>
+            <strong>You've got this! 💪</strong>
+            <p style="margin-top: 5px; font-size: 0.85rem;">
+                Due: <span th:text="${#temporals.format(task.dueDate, 'dd MMM yyyy')}"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Creation Info -->
+    <div class="info-card" style="margin-top: 15px;">
+        <i class="fas fa-clock" style="font-size: 1.5rem;"></i>
+        <div>
+            <strong>Task Created</strong>
+            <p style="margin-top: 5px; font-size: 0.85rem;">
+                <span th:text="${#temporals.format(task.createdAt, 'dd MMM yyyy, hh:mm a')}"></span>
+            </p>
+        </div>
+    </div>
+
+    <div class="cute-decoration">
+        <i class="fas fa-heart"></i>
+        <span>Stay organized, stay happy!</span>
+        <i class="fas fa-heart"></i>
+    </div>
+</div>
+
+<!-- Dark Mode Toggle -->
+<button class="dark-mode-toggle" onclick="toggleDarkMode()">
+    <i class="fas fa-moon"></i>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+
+        const icon = document.querySelector('.dark-mode-toggle i');
+        icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const icon = document.querySelector('.dark-mode-toggle i');
+    if (icon) {
+        icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    // Toggle completion status
+    function toggleStatus() {
+        const toggle = document.getElementById('statusToggle');
+        const hiddenInput = document.getElementById('completedStatus');
+        const isCompleted = toggle.classList.contains('completed');
+
+        if (isCompleted) {
+            toggle.classList.remove('completed');
+            hiddenInput.value = 'false';
+        } else {
+            toggle.classList.add('completed');
+            hiddenInput.value = 'true';
+            createConfetti();
+        }
+
+        anime({
+            targets: toggle,
+            scale: [1, 1.03, 1],
+            duration: 300,
+            easing: 'easeInOutQuad'
+        });
+    }
+
+    // Create mini confetti for completion
+    function createConfetti() {
+        for(let i = 0; i < 30; i++) {
+            const confetti = document.createElement('div');
+            confetti.innerHTML = ['🌸', '✨', '💕', '⭐', '🎀'][Math.floor(Math.random() * 5)];
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-20px';
+            confetti.style.fontSize = '20px';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.zIndex = '1000';
+            document.body.appendChild(confetti);
+
+            anime({
+                targets: confetti,
+                translateY: window.innerHeight + 100,
+                translateX: (Math.random() - 0.5) * 100,
+                rotate: Math.random() * 360,
+                duration: Math.random() * 2000 + 1000,
+                easing: 'linear',
+                complete: () => confetti.remove()
+            });
+        }
+    }
+
+    // Create floating hearts
+    function createFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = ['🌸', '💕', '✨', '⭐', '🎀', '💖', '🌸'][Math.floor(Math.random() * 7)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        document.getElementById('heartsContainer').appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }
+
+    // Generate hearts periodically
+    setInterval(createFloatingHeart, 2000);
+
+    // Animation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        anime({
+            targets: '.card',
+            opacity: [0, 1],
+            translateY: [30, 0],
+            duration: 600,
+            easing: 'easeOutCubic'
+        });
+    });
+
+    // Confirm before leaving
+    let formChanged = false;
+    const form = document.querySelector('form');
+    const inputs = form.querySelectorAll('input, select, textarea');
+
+    inputs.forEach(input => {
+        if (input.type !== 'hidden') {
+            input.addEventListener('change', () => {
+                formChanged = true;
+            });
+        }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+        if (formChanged) {
+            e.preventDefault();
+            e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+        }
+    });
+
+    form.addEventListener('submit', () => {
+        formChanged = false;
+    });
+</script>
+</body>
+</html>
